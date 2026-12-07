@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d18">
+    <meta name="description" content="MARO STORE - متجر شحن الألعاب">
+    <title>MARO STORE</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- شاشة المقدمة -->
+    <div id="introScreen">
+        <video id="introVideo" autoplay muted playsinline>
+            <source src="videos/intro.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- رأس الموقع -->
+    <header class="header">
+
+        <div class="logo">
+            MARO <span>STORE</span>
+            <small>متجرك المفضل للألعاب</small>
+        </div>
+
+        <a class="support-icon"
+           href="https://wa.me/201213690424"
+           target="_blank"
+           aria-label="الدعم الفني">
+            <span>♧</span>
+        </a>
+
+    </header>
+
+    <!-- الفيديو الرئيسي -->
+    <section class="hero">
+
+        <video autoplay muted loop playsinline>
+            <source src="videos/maro-video.mp4" type="video/mp4">
+        </video>
+
+        <div class="hero-overlay">
+            <div class="hero-tag">WELCOME TO MARO STORE</div>
+            <h1>ارتقِ بمستوى لعبك</h1>
+            <p>
+                كل باقات الألعاب في مكان واحد
+                <br>
+                اختر لعبتك واطلب بسهولة
+            </p>
+        </div>
+
+    </section>
+
+    <!-- الصفحة الرئيسية -->
+    <main>
+
+        <section class="section" id="homeSection">
+
+            <h2>متجر الألعاب</h2>
+
+            <p class="section-sub">
+                اختر اللعبة لعرض الباقات والأسعار
+            </p>
+
+            <div class="games" id="gamesGrid"></div>
+
+        </section>
+
+        <!-- صفحة اللعبة -->
+        <section class="panel" id="panel">
+
+            <button class="back" onclick="goBack()">
+                ← الرجوع
+            </button>
+
+            <h2 id="panelTitle"></h2>
+
+            <p id="panelDescription"></p>
+
+            <div class="notice" id="notice">
+                عروض الشحن التراكمي مخصصة للحسابات المؤهلة.
+            </div>
+
+            <div class="options" id="options"></div>
+
+            <div class="packages" id="packages"></div>
+
+            <!-- نموذج الطلب -->
+            <div class="order" id="order">
+
+                <h3>إتمام طلبك</h3>
+
+                <div class="selected-box">
+
+                    <small>الباقة المختارة</small>
+
+                    <div id="selectedName"></div>
+
+                    <div id="selectedPrice"></div>
+
+                </div>
+
+                <label for="playerId">ID اللاعب *</label>
+
+                <input
+                    id="playerId"
+                    type="text"
+                    placeholder="اكتب ID اللاعب هنا"
+                    autocomplete="off"
+                >
+
+                <label for="playerName">
+                    اسم العميل (اختياري)
+                </label>
+
+                <input
+                    id="playerName"
+                    type="text"
+                    placeholder="اكتب اسمك"
+                    autocomplete="off"
+                >
+
+                <button class="send-btn" onclick="sendOrder()">
+                    إرسال الطلب عبر واتساب
+                </button>
+
+                <button class="cancel-btn" onclick="cancelOrder()">
+                    إلغاء الاختيار
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- نهاية الموقع -->
+    <footer>
+        <div class="footer-logo">MARO STORE</div>
+        <p>جميع الحقوق محفوظة © 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

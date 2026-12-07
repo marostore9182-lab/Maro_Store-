@@ -1,0 +1,516 @@
+
+const whatsapp = "201213690424";
+
+const games = {
+    "Free Fire": {
+        image: "images/freefire.jpg",
+        description: "جواهر وعروض خاصة",
+        normal: [
+            ["110 جوهرة",60],["231 جوهرة",115],
+            ["341 جوهرة",180],["460 جوهرة",230],
+            ["510 جوهرة",265],["583 جوهرة",290],
+            ["693 جوهرة",350],["814 جوهرة",410],
+            ["924 جوهرة",530],["1045 جوهرة",580],
+            ["1188 جوهرة",600],["1298 جوهرة",640],
+            ["1419 جوهرة",690],["1529 جوهرة",740],
+            ["1650 جوهرة",790],["1771 جوهرة",850],
+            ["1880 جوهرة",900],["2002 جوهرة",1000],
+            ["2233 جوهرة",1100],["2420 جوهرة",1200],
+            ["3000 جوهرة",1460],["3999 جوهرة",2000],
+            ["5000 جوهرة",2400],["5600 جوهرة",2800],
+            ["6028 جوهرة",3000],["7000 جوهرة",3500],
+            ["8000 جوهرة",4000],["9031 جوهرة",4300],
+            ["10021 جوهرة",4800]
+        ],
+        cumulative: [
+            ["المستوى 6 - 220 جوهرة",40],
+            ["المستوى 10 - 400 جوهرة",50],
+            ["المستوى 15 - 400 جوهرة",50],
+            ["المستوى 20 - 400 جوهرة",50],
+            ["المستوى 25 - 400 جوهرة",50],
+            ["المستوى 30 - 650 جوهرة",70]
+        ],
+        booyah: [
+            ["BOOYAH PASS",70,"images/booyah-pass.jpg"]
+        ]
+    },
+
+    "PUBG Mobile": {
+        image: "images/pubg.jpg",
+        description: "شدات واشتراكات",
+        normal: [
+            ["30 شدة",34],["60 شدة",58],
+            ["300 + 25 شدة",250],
+            ["600 + 60 شدة",490],
+            ["1500 + 300 شدة",1210],
+            ["3000 + 850 شدة",2410],
+            ["6000 + 2100 شدة",4810]
+        ],
+        subscriptions: [
+            ["اشتراك أسبوعي",20,"images/pubg-weekly.jpg"],
+            ["اشتراك شهري",55,"images/pubg-monthly.jpg"],
+            ["اشتراك سنوي",515,"images/pubg-annual.jpg"]
+        ]
+    },
+
+    "eFootball": {
+        image: "images/efootball.jpg",
+        description: "لاعبون مميزون وعملات",
+        special: [
+            ["Luis Suárez - 99 CF",50,"images/suarez.png"],
+            ["Essam El Hadary - 97 GK",30,"images/el-hadary.png"],
+            ["Iker Casillas - 100",135,"images/casillas.png"],
+            ["Thiago Alcântara - 98 CMF",50,"images/thiago.png"]
+        ],
+        normal: [
+            ["137 عملة",75],["315 عملة",159],
+            ["578 عملة",270],["788 عملة",360],
+            ["1092 عملة",490],["2237 عملة",960],
+            ["3413 عملة",1410],["5985 عملة",2410],
+            ["13440 عملة",5110]
+        ]
+    },
+
+    "FC Mobile": {
+        image: "images/fc-mobile.jpg",
+        description: "باقات نقاط FC",
+        normal: [
+            ["40 نقطة FC",30],["100 نقطة FC",60],
+            ["520 نقطة FC",260],["1070 نقطة FC",510],
+            ["2200 نقطة FC",1010],["5750 نقطة FC",2510],
+            ["12000 نقطة FC",5010]
+        ]
+    },
+
+    "Roblox": {
+        image: "images/roblox.jpg",
+        description: "باقات روبوكس",
+        normal: [
+            ["270 روبوكس",171],["500 روبوكس",278],
+            ["1000 روبوكس",547],["1500 روبوكس",815],
+            ["2000 روبوكس",1084],["3625 روبوكس",1890],
+            ["5250 روبوكس",2696],["11000 روبوكس",5382],
+            ["24000 روبوكس",10754]
+        ]
+    }
+};
+
+const $ = id => document.getElementById(id);
+
+let currentGame = "";
+let currentType = "normal";
+let selected = null;
+let currentScreen = "home";
+
+function closeIntro() {
+    const intro = $("introScreen");
+    if (!intro) return;
+
+    intro.classList.add("hide");
+
+    setTimeout(() => intro.remove(), 500);
+}
+
+const introVideo = $("introVideo");
+
+if (introVideo) {
+    introVideo.addEventListener("ended", closeIntro);
+    introVideo.addEventListener("error", closeIntro);
+    setTimeout(closeIntro, 7000);
+}
+
+function resetOrder() {
+    selected = null;
+    $("order").style.display = "none";
+    $("playerId").value = "";
+    $("playerName").value = "";
+}
+
+function renderGames() {
+    const grid = $("gamesGrid");
+    grid.innerHTML = "";
+
+    Object.entries(games).forEach(([name, game]) => {
+        const card = document.createElement("div");
+        card.className = "game-card";
+
+        const img = document.createElement("img");
+        img.src = game.image;
+        img.alt = name;
+
+        img.onerror = function () {
+            this.style.display = "none";
+        };
+
+        const info = document.createElement("div");
+        info.className = "game-info";
+
+        const title = document.createElement("h3");
+        title.textContent = name;
+
+        const desc = document.createElement("small");
+        desc.textContent = game.description;
+
+        const arrow = document.createElement("div");
+        arrow.className = "game-arrow";
+        arrow.textContent = "←";
+
+        info.append(title, desc);
+        card.append(img, arrow, info);
+        card.onclick = () => openGame(name);
+
+        grid.appendChild(card);
+    });
+}
+
+function showPanel() {
+    $("homeSection").style.display = "none";
+    $("panel").style.display = "block";
+
+    $("panel").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function openGame(name) {
+    currentGame = name;
+    currentType = "normal";
+    currentScreen = "game";
+
+    resetOrder();
+    showPanel();
+
+    $("panelTitle").textContent = name;
+    $("panelDescription").textContent =
+        "اختر نوع الخدمة المطلوبة";
+
+    $("options").innerHTML = "";
+    $("packages").innerHTML = "";
+    $("notice").style.display = "none";
+
+    if (name === "Free Fire") {
+        showFreeFireMenu();
+    } else if (name === "eFootball") {
+        showEfootball();
+    } else if (name === "PUBG Mobile") {
+        showPUBG();
+    } else {
+        showPackages("normal");
+    }
+}
+
+function showFreeFireMenu() {
+    currentScreen = "freefire-menu";
+    resetOrder();
+
+    $("panelTitle").textContent = "Free Fire";
+    $("panelDescription").textContent =
+        "اختر نوع الشحن المطلوب";
+
+    $("options").style.display = "grid";
+    $("packages").style.display = "none";
+
+    const options = [
+        {
+            type: "normal",
+            number: "01",
+            title: "شحن الجواهر",
+            description: "جميع باقات الجواهر والأسعار"
+        },
+        {
+            type: "cumulative",
+            number: "02",
+            title: "العروض التراكمية",
+            description: "عروض المستويات والشحن التراكمي"
+        },
+        {
+            type: "booyah",
+            number: "03",
+            title: "BOOYAH PASS",
+            description: "باقة البويا باس المميزة",
+            image: "images/booyah-pass.jpg"
+        }
+    ];
+
+    const box = $("options");
+    box.innerHTML = "";
+
+    options.forEach(o => {
+        const card = document.createElement("div");
+        card.className = "option-card";
+
+        if (o.image) {
+            const img = document.createElement("img");
+            img.src = o.image;
+            img.alt = o.title;
+            img.onerror = function () {
+                this.style.display = "none";
+            };
+            card.appendChild(img);
+        }
+
+        const details = document.createElement("div");
+
+        const number = document.createElement("div");
+        number.className = "option-number";
+        number.textContent = "الخدمة رقم " + o.number;
+
+        const title = document.createElement("h3");
+        title.textContent = o.title;
+
+        const description = document.createElement("p");
+        description.textContent = o.description;
+
+        details.append(number, title, description);
+        card.appendChild(details);
+
+        card.onclick = () => showPackages(o.type);
+
+        box.appendChild(card);
+    });
+}
+
+function showEfootball() {
+    currentScreen = "efootball";
+    currentType = "special";
+
+    resetOrder();
+
+    $("options").style.display = "none";
+    $("packages").style.display = "grid";
+    $("packages").innerHTML = "";
+
+    $("panelTitle").textContent = "eFootball";
+    $("panelDescription").textContent =
+        "اختر اللاعب أو باقة العملات";
+
+    addHeading("اللاعبون المميزون");
+    renderItems(games["eFootball"].special);
+
+    addHeading("باقات العملات");
+    renderItems(games["eFootball"].normal);
+}
+
+function showPUBG() {
+    currentScreen = "pubg";
+    currentType = "normal";
+
+    resetOrder();
+
+    $("options").style.display = "none";
+    $("packages").style.display = "grid";
+    $("packages").innerHTML = "";
+
+    $("panelTitle").textContent = "PUBG Mobile";
+    $("panelDescription").textContent =
+        "باقات الشدات والاشتراكات";
+
+    addHeading("باقات الشدات");
+    renderItems(games["PUBG Mobile"].normal);
+
+    addHeading("الاشتراكات");
+    renderItems(games["PUBG Mobile"].subscriptions);
+}
+
+function showPackages(type) {
+    currentType = type;
+    currentScreen = "packages";
+
+    resetOrder();
+
+    $("options").style.display = "none";
+    $("packages").style.display = "grid";
+    $("packages").innerHTML = "";
+
+    $("notice").style.display =
+        type === "cumulative" ? "block" : "none";
+
+    const titles = {
+        normal: "شحن الجواهر",
+        cumulative: "العروض التراكمية",
+        booyah: "BOOYAH PASS"
+    };
+
+    $("panelTitle").textContent =
+        currentGame === "Free Fire"
+            ? titles[type]
+            : currentGame;
+
+    $("panelDescription").textContent =
+        "اختر الباقة المناسبة لك";
+
+    const items = games[currentGame][type] || [];
+
+    if (!items.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "لا توجد باقات متاحة حالياً";
+        $("packages").appendChild(empty);
+        return;
+    }
+
+    const heading = type === "booyah"
+        ? "باقة BOOYAH PASS"
+        : type === "cumulative"
+            ? "عروض المستويات"
+            : "الباقات المتاحة";
+
+    addHeading(heading);
+    renderItems(items);
+}
+
+function addHeading(title) {
+    const h = document.createElement("div");
+    h.className = "subheading";
+    h.textContent = title;
+    $("packages").appendChild(h);
+}
+
+function renderItems(items) {
+    items.forEach(item => addPackage(item));
+}
+
+function addPackage(item) {
+    const card = document.createElement("div");
+    card.className = "package";
+
+    const imageBox = document.createElement("div");
+    imageBox.className = "package-image";
+
+    if (item[2]) {
+        const img = document.createElement("img");
+        img.src = item[2];
+        img.alt = item[0];
+
+        img.onerror = function () {
+            this.style.display = "none";
+            const fallback = document.createElement("div");
+            fallback.className = "diamond";
+            fallback.textContent = "◆";
+            imageBox.appendChild(fallback);
+        };
+
+        imageBox.appendChild(img);
+    } else {
+        const diamond = document.createElement("div");
+        diamond.className = "diamond";
+        diamond.textContent =
+            currentGame === "Free Fire" ? "◆" : "✦";
+        imageBox.appendChild(diamond);
+    }
+
+    const name = document.createElement("div");
+    name.className = "package-name";
+    name.textContent = item[0];
+
+    const price = document.createElement("div");
+    price.className = "package-price";
+    price.textContent = item[1] + " ";
+
+    const currency = document.createElement("span");
+    currency.className = "currency";
+    currency.textContent = "جنيه";
+    price.appendChild(currency);
+
+    const button = document.createElement("button");
+    button.className = "choose-btn";
+    button.textContent = "اختيار الباقة";
+    button.onclick = () => choosePackage(item);
+
+    card.append(imageBox, name, price, button);
+    $("packages").appendChild(card);
+}
+
+function choosePackage(item) {
+    selected = item;
+
+    $("selectedName").textContent = item[0];
+    $("selectedPrice").textContent = item[1] + " جنيه";
+
+    $("order").style.display = "block";
+
+    $("order").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+function cancelOrder() {
+    resetOrder();
+}
+
+function sendOrder() {
+    const id = $("playerId").value.trim();
+    const name = $("playerName").value.trim();
+
+    if (!id) {
+        alert("من فضلك اكتب ID اللاعب");
+        $("playerId").focus();
+        return;
+    }
+
+    if (!selected) {
+        alert("اختر الباقة أولاً");
+        return;
+    }
+
+    let typeName = "باقة عادية";
+
+    if (currentType === "cumulative") {
+        typeName = "عرض تراكمي";
+    }
+
+    if (currentType === "booyah") {
+        typeName = "BOOYAH PASS";
+    }
+
+    if (currentGame === "PUBG Mobile" && selected[2]) {
+        typeName = "اشتراك ببجي";
+    }
+
+    if (currentGame === "eFootball" && selected[2]) {
+        typeName = "لاعب مميز";
+    }
+
+    const message =
+        "طلب جديد من MARO STORE\n\n" +
+        "اللعبة: " + currentGame + "\n" +
+        "القسم: " + typeName + "\n" +
+        "الباقة: " + selected[0] + "\n" +
+        "السعر: " + selected[1] + " جنيه\n" +
+        "ID اللاعب: " + id + "\n" +
+        "اسم العميل: " + (name || "غير محدد");
+
+    const url =
+        "https://wa.me/" + whatsapp +
+        "?text=" + encodeURIComponent(message);
+
+    window.location.href = url;
+}
+
+function goBack() {
+    if (
+        currentScreen === "packages" &&
+        currentGame === "Free Fire"
+    ) {
+        showFreeFireMenu();
+        return;
+    }
+
+    if (
+        currentScreen === "freefire-menu" ||
+        currentScreen === "efootball" ||
+        currentScreen === "pubg" ||
+        currentScreen === "game"
+    ) {
+        $("panel").style.display = "none";
+        $("homeSection").style.display = "block";
+
+        currentScreen = "home";
+        currentGame = "";
+
+        resetOrder();
+    }
+}
+
+renderGames();
